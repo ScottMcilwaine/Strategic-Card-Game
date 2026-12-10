@@ -17,15 +17,6 @@ public class Game {
     }
 
 
-    public void practice() {
-        Deck deck = new Deck(random);
-        deck.shuffle();
-        int target = RuleConfig.INITIAL_TARGET;
-        Player practice = new Player("Practice player");
-        System.out.println("Single-round practice | Target: " + target);
-        turn(practice, deck, guess(practice, 0, deck.remaining()), target, true);
-    }
-
     private RoundResult turn(Player p, Deck deck, int count,
                              int target, boolean verbose) {
         Card[] hand = deck.draw(count);

@@ -1,4 +1,7 @@
-
+// * Module: COM498 - Algorithms and Data Structures
+// * Coursework 2: Payload Pursuit
+// * Assigned Variant: D
+// * Student ID ending: 9
 import java.util.Random;
 import java.util.Scanner;
 import java.util.NoSuchElementException;
@@ -26,8 +29,8 @@ public class Main {
             System.out.println("\n1. Play Match\n2. View Leaderboard"
                     + "\n3. Run a Simulation\n4. Compare Two Players"
                     + "\n5. Search Player History"
-                    + "\n6. List Players with > x Match Wins\n7. Exit\n8. Compare Sorting Algorithms\n9. Single-Player Practice");
-            choice = input.number("Choice: ", 1, 9);
+                    + "\n6. List Players with > x Match Wins\n7. Exit");
+            choice = input.number("Choice: ", 1, 7);
             switch (choice) {
                 case 1: playMatch(); break;
                 case 2: board.show(-1); break;
@@ -39,8 +42,6 @@ public class Main {
                 case 6: board.show(input.number("More than how many wins? ",
                                                 0, Integer.MAX_VALUE)); break;
                 case 7: System.out.println("Goodbye!"); break;
-                case 8: board.analyseAlgorithms(); break;
-                case 9: game.practice(); break;
             }
         } while (choice != 7);
     }

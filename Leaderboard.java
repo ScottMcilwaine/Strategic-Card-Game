@@ -93,47 +93,6 @@ public class Leaderboard {
     }
 
 
-    public void analyseAlgorithms() {
-        if (playerCount < 2) {
-            System.out.println("Play a match or run a simulation first.");
-            return;
-        }
-        System.out.println("Sorting " + playerCount + " players by wins, then name.");
-        System.out.println("Five measured trials per algorithm after two warm-up runs.");
-        System.out.printf("%-12s %14s %14s %14s%n", "Algorithm", "Comparisons", "Array writes", "Median ns");
-        for (Algorithm algorithm : Algorithm.values()) {
-            long[] times = new long[5];
-            Sorter sorter = new Sorter();
-            for (int trial = -2; trial < times.length; trial++) {
-                Player[] copy = copyPlayers();
-                sorter = new Sorter();
-                long start = System.nanoTime();
-                sorter.sort(copy, algorithm);
-                long elapsed = System.nanoTime() - start;
-                if (!sorter.isSorted(copy)) throw new IllegalStateException("Sort failed");
-                if (trial >= 0) times[trial] = elapsed;
-            }
-
-            for (int i = 1; i < times.length; i++) {
-                long value = times[i];
-                int j = i - 1;
-                while (j >= 0 && times[j] > value) { times[j + 1] = times[j]; j--; }
-                times[j + 1] = value;
-            }
-            System.out.printf("%-12s %14d %14d %14d%n", algorithm,
-                    sorter.comparisons, sorter.writes, times[times.length / 2]);
-        }
-        System.out.println("Times are illustrative; small arrays and JVM effects can dominate.");
-        System.out.println("Array writes include temporary-array writes in Merge Sort.");
-
-        String name = players[playerCount - 1].getName();
-        Player sequential = findSequential(name);
-        Player binary = find(name);
-        System.out.println("Search check for " + name + ": sequential and binary agree = "
-                + (sequential == binary));
-        System.out.println("Sequential search O(n); binary O(log n) after index maintenance.");
-    }
-
     public enum Algorithm { BUBBLE, SELECTION, INSERTION, SHELL, MERGE, QUICK }
 
 
